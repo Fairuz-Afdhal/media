@@ -80,6 +80,7 @@ services:
     volumes:
       - plex_config:/config
       - /mnt/library:/mnt/library:ro
+      - /mnt/torbox:/mnt/torbox:ro
     networks:
       - caddy_proxy
 
