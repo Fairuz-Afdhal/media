@@ -1,0 +1,85 @@
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=${TZ:-UTC}
+    volumes:
+      - prowlarr_config:/config
+    networks:
+      - caddy_proxy
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    restart: unless-stopped
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=${TZ:-UTC}
+    volumes:
+      - sonarr_config:/config
+      - /mnt/library:/mnt/library
+      - /mnt/torbox:/mnt/torbox:ro
+    networks:
+      - caddy_proxy
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    restart: unless-stopped
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=${TZ:-UTC}
+    volumes:
+      - radarr_config:/config
+      - /mnt/library:/mnt/library
+      - /mnt/torbox:/mnt/torbox:ro
+    networks:
+      - caddy_proxy
+
+  decypharr:
+    image: ghcr.io/sirrobot01/decypharr:latest
+    container_name: decypharr
+    restart: unless-stopped
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=${TZ:-UTC}
+    volumes:
+      - decypharr_config:/app/config
+      - /mnt/library:/mnt/library
+      - /mnt/torbox:/mnt/torbox
+    networks:
+      - caddy_proxy
+
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    restart: unless-stopped
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=${TZ:-UTC}
+      - VERSION=docker
+      - PLEX_CLAIM=${PLEX_CLAIM}
+    volumes:
+      - plex_config:/config
+      - /mnt/library:/mnt/library:ro
+    networks:
+      - caddy_proxy
+
+volumes:
+  prowlarr_config:
+  sonarr_config:
+  radarr_config:
+  decypharr_config:
+  plex_config:
+
+networks:
+  caddy_proxy:
+    external: true
